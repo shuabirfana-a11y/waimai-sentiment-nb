@@ -43,15 +43,15 @@ li{{margin:6px 0}} li span{{color:#506475}}
 </style>
 <main>
 <h1>校园外卖短评情感分类</h1>
-<p>多项式朴素贝叶斯 · 训练 {len(split["train_ids"])} 条 · 原留出 {total} 条 · 随机种子 {report["seed"]}</p>
+<p>多项式朴素贝叶斯 · 训练 {len(split["train_ids"])} 条 · 留出 {total} 条 · 随机种子 {report["seed"]}</p>
 <section>
 <h2>由训练集五折交叉验证选出的模型</h2>
 <div class="metrics">
 <div><strong>{choice["id"]}　α={choice["alpha"]:g}</strong>{escape(choice["name"])}</div>
 <div><strong>{choice["cv"]["acc_mean"]:.2%}</strong>训练集五折平均准确率</div>
-<div><strong>{test["accuracy"]:.2%}</strong>原留出集准确率（{test["tp"]+test["tn"]}/{total}）</div>
+<div><strong>{test["accuracy"]:.2%}</strong>留出集准确率（{test["tp"]+test["tn"]}/{total}）</div>
 </div>
-<p>原留出集 F1 {test["f1"]:.2%}　·　TN {test["tn"]}　FP {test["fp"]}　FN {test["fn"]}　TP {test["tp"]}</p>
+<p>留出集 F1 {test["f1"]:.2%}　·　TN {test["tn"]}　FP {test["fp"]}　FN {test["fn"]}　TP {test["tp"]}</p>
 </section>
 <section>
 <h2>固定平滑系数下的五组对照</h2>
@@ -59,7 +59,7 @@ li{{margin:6px 0}} li span{{color:#506475}}
 <thead><tr><th>方案</th><th>α</th><th>词表</th><th>五折准确率</th><th>留出准确率</th><th>留出 F1</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
 </section>
-<section><h2>原留出集误判</h2><ul>{''.join(errors) or '<li>本次全部预测正确</li>'}</ul></section>
+<section><h2>留出集误判</h2><ul>{''.join(errors) or '<li>本次全部预测正确</li>'}</ul></section>
 </main></html>
 """
     path.write_text(html, encoding="utf-8")

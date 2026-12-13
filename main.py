@@ -240,8 +240,8 @@ def plot_ablation_comparison(ablation_rows, out_path):
     w = 0.25
     fig, ax = plt.subplots(figsize=(6.6, 3.8), dpi=200)
     b1 = ax.bar(x - w, cv_accs, width=w, color="#1E3A5F", label="5 折交叉验证准确率")
-    b2 = ax.bar(x, te_accs, width=w, color="#2B7A78", label="原留出集准确率")
-    b3 = ax.bar(x + w, te_f1s, width=w, color="#D97706", label="原留出集 F1")
+    b2 = ax.bar(x, te_accs, width=w, color="#2B7A78", label="留出集准确率")
+    b3 = ax.bar(x + w, te_f1s, width=w, color="#D97706", label="留出集 F1")
 
     for bars in (b1, b2, b3):
         for bar in bars:
@@ -356,9 +356,9 @@ def main():
         print(f" {row['id']}      {row['vocab_size']:>4}        {val['acc_mean']:>7.2%}        {test['accuracy']:>7.2%}      {test['f1']:>7.2%}")
     print(f"\n最终配置  {selected['id']} / {selected['name']} / α={selected['alpha']:g}")
     print(f"训练集五折  准确率 {selected['cv']['acc_mean']:.2%}，F1 {selected['cv']['f1_mean']:.2%}")
-    print(f"原留出集    准确率 {metrics['accuracy']:.2%}（{metrics['tp']+metrics['tn']}/{n_test}），F1 {metrics['f1']:.2%}")
+    print(f"留出集      准确率 {metrics['accuracy']:.2%}（{metrics['tp']+metrics['tn']}/{n_test}），F1 {metrics['f1']:.2%}")
     print(f"混淆矩阵    TN={metrics['tn']}，FP={metrics['fp']}，FN={metrics['fn']}，TP={metrics['tp']}")
-    print("\n原留出集错例")
+    print("\n留出集错例")
     for row in report["predictions"]:
         if row["pred"] != row["label"]:
             truth = "正面" if row["label"] == 1 else "负面"
