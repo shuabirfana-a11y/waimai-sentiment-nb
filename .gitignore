@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+waimai_10k.csv
+data/takeout_reviews_raw.csv
